@@ -1,0 +1,143 @@
+# SkyPrompt API Tutorial (C++)
+
+Welcome to the SkyPrompt API tutorial! This guide will help you integrate SkyPrompt's prompt system into your C++ Skyrim plugins.
+
+**Prerequisites**
+* You must have access to the [SkyPrompt API header](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/include/SkyPrompt/API.hpp) and ensure [SkyPrompt](https://www.nexusmods.com/skyrimspecialedition/mods/148703) is installed for users.
+
+## 1. Include the API
+```c++
+#include "SkyPrompt/API.hpp"
+```
+
+## 2. Implement a PromptSink
+```c++
+class MyPromptSink : public SkyPromptAPI::PromptSink {
+public:
+    std::span<const SkyPromptAPI::Prompt> GetPrompts() const override;
+    void ProcessEvent(SkyPromptAPI::PromptEvent event) const override;
+};
+```
+
+> I recommend implementing your `PromptSink` as a [singleton](https://github.com/qudix/skse-qui/blob/main/src/c%2B%2B/General/Singleton.hpp)!
+
+### `GetPrompts`:
+SkyPrompt needs to be able to retrieve your prompts. <br>
+Store them somewhere in your program inside containers (array, vector) and make sure that they stay alive throughout the program, e.g.
+```c++
+std::array<const SkyPromptAPI::Prompt,2> your_prompts = {prompt1,prompt2};
+```
+Then you can e.g.
+```
+std::span<const SkyPromptAPI::Prompt> GetPrompts() const override {return your_prompts;}
+```
+
+#### `SkyPromptAPI::Prompt`:
+* **text**:
+(*Required*) The message or label shown to the player in the prompt UI.
+* **eventID**:
+(*Required*) An identifier for the prompt. Used to set its row position.
+* **actionID**:
+(*Required*) An identifier for the prompt. Used to set its position in the same row when multiple prompts are stacked in a single row.
+* **type**:
+(*Required*) The type of prompt.
+> See here 
+* **refid**:
+(*Optional*) The FormID of an object reference this prompt is attached to.
+* **button_key**:
+(*Optional*) A list of input device/button pairs that can trigger this prompt (e.g., keyboard key, gamepad button). This allows custom keys for prompts.<br>
+The default keys will be used if not provided. The user can change the default keys in the in-game menu.
+> See here 
+* **text_color**:
+(*Optional*) The color of the prompt text, in RGBA format (default is white: 0xFFFFFFFF).
+
+```c++
+using EventID = uint16_t;
+using ActionID = uint16_t;
+using ButtonID = uint32_t;
+
+struct Prompt {
+    std::string_view text;
+    EventID eventID;
+    ActionID actionID;
+    PromptType type;
+    RE::FormID refid;
+    std::span<const std::pair<RE::INPUT_DEVICE, ButtonID>> button_key;
+    uint32_t text_color;
+
+    explicit Prompt(const std::string_view a_text = "", const EventID a_eventID = 0, const ActionID a_actionID = 0,
+                    const PromptType a_type = PromptType::kSinglePress, const RE::FormID a_refid = 0,
+                    const std::span<const std::pair<RE::INPUT_DEVICE, ButtonID>> a_button_key = {},
+                    const uint32_t a_text_color = 0xFFFFFFFF) :
+	    text(a_text), eventID(a_eventID), actionID(a_actionID), type(a_type), refid(a_refid), button_key(a_button_key), text_color(a_text_color) {}
+};
+```
+
+### `ProcessEvent`:
+Once you have sent some prompts, SkyPrompt will inform you how the user has interacted with those by sending events to your `PromptSink`, whose `GetPrompts` method yields the corresponding prompts.
+
+#### `SkyPromptAPI::PromptEvent`:
+* **prompt**: This is a Prompt object that contains all the information about the prompt that triggered the event.
+* **type**: This is a PromptEventType value that indicates what kind of event occurred for the prompt
+> see here
+* **delta**: This is a std::pair<float, float> that provides additional data for the event, typically used for movement or analog input events (such as mouse or stick movement). For most prompt events, this will be (0, 0), but for kMove it will contain the movement delta values.
+
+```c++
+struct PromptEvent {
+    Prompt prompt;
+    PromptEventType type;
+    std::pair<float,float> delta;
+};
+```
+
+
+## 3. Request a Client ID
+In order to use the API functions, you will need a client ID.
+> ⚠️ **Important:**<br>
+> Your client ID must be non-zero!<br>
+> ⚠️ **Important:**<br>
+ Please make sure that you do not obtain more client IDs than you actually need! <br>
+Most authors will need only one client ID throughout their program!<br>
+Do not call `RequestClientID` many times unnecessarily; there is a limited amount of client IDs that can be provided!
+```c++
+using ClientID = uint16_t;
+SkyPromptAPI::ClientID clientID = SkyPromptAPI::RequestClientID();
+```
+
+## 4. Sending Prompts
+You can send prompts by using the following function.<br>
+It will take your prompt sink and your client ID.<br>
+SkyPrompt will then acquire your prompts with the `GetPrompts` method of your `PromptSink` and display them on the screen.
+```c++
+SkyPromptAPI::SendPrompt(your_PromptSinkPtr, your_clientID);
+```
+
+## 5. Removing Prompts
+```c++
+SkyPromptAPI::RemovePrompt(your_PromptSinkPtr, your_clientID);
+```
+
+## 6. Handling Prompt Events
+Once you send your prompts, the user can interact with these by pressing the corresponding button.
+There are different types of interactions possible depending on the `PromptType` of your prompts.
+You will get informed on these in the `ProcessEvent` method of your `PromptSink` associated with the corresponding prompts.
+```c++
+void ProcessEvent(SkyPromptAPI::PromptEvent event) const override {
+    switch (event.type) {
+        case SkyPromptAPI::PromptEventType::kAccepted:
+            // User accepted the prompt
+            break;
+        case SkyPromptAPI::PromptEventType::kDeclined:
+            // User declined the prompt
+            break;
+        // Handle other event types as needed
+    }
+}
+```
+
+## 7. Example
+An example usage of SkyPrompt can be found here: [(header)](https://github.com/QTR-Modding/SkyPrompt/blob/main/include/Tutorial.h) and [(cpp)](https://github.com/QTR-Modding/SkyPrompt/blob/main/src/Tutorial.cpp). <br>
+You could also check out other mods on [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/148703) that use SkyPrompt and their sources.
+
+## 8. Troubleshooting/Help/Feedback
+Do not hesitate to contact us on our [Discord server](https://discord.gg/9cbZ5KPqQb)!
