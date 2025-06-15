@@ -43,13 +43,13 @@ std::span<const SkyPromptAPI::Prompt> GetPrompts() const override {return your_p
 (*Required*) An identifier for the prompt. Used to set its position in the same row when multiple prompts are stacked in a single row.
 * **type**:
 (*Required*) The type of prompt.
-> See here 
+> See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Types) for the full list and explanation of the prompt types.
 * **refid**:
 (*Optional*) The FormID of an object reference this prompt is attached to.
 * **button_key**:
-(*Optional*) A list of input device/button pairs that can trigger this prompt (e.g., keyboard key, gamepad button). This allows custom keys for prompts.<br>
-The default keys will be used if not provided. The user can change the default keys in the in-game menu.
-> See here 
+(*Optional*) A list of input device/button pairs that can trigger this prompt (e.g., keyboard key, gamepad button). <br>
+This allows custom keys for prompts. The default keys will be used if not provided. The user can change the default keys in the in-game menu.
+> See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Types) for the full list of key codes.
 * **text_color**:
 (*Optional*) The color of the prompt text, in RGBA format (default is white: 0xFFFFFFFF).
 
@@ -81,7 +81,7 @@ Once you have sent some prompts, SkyPrompt will inform you how the user has inte
 #### `SkyPromptAPI::PromptEvent`
 * **prompt**: This is a Prompt object that contains all the information about the prompt that triggered the event.
 * **type**: This is a PromptEventType value that indicates what kind of event occurred for the prompt
-> see here
+> See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Event-Types) for the full list of Prompt Event Types and explanation.
 * **delta**: This is a std::pair<float, float> that provides additional data for the event, typically used for movement or analog input events (such as mouse or stick movement). For most prompt events, this will be (0, 0), but for kMove it will contain the movement delta values.
 
 ```c++
