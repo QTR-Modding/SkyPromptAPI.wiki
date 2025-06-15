@@ -1,38 +1,45 @@
 # SkyPrompt Papyrus API Documentation
 
 The SkyPrompt Papyrus API allows you to create, display, and manage interactive prompts from Papyrus scripts. <br>
-This enables mod authors to add custom UI prompts and handle user input directly from their scripts.
+This enables mod authors to add custom UI prompts and handle user input directly from their scripts.<br>
+Do not forget to have [SkyPrompt](https://www.nexusmods.com/skyrimspecialedition/mods/148703) installed to use the API.
 
-> ⚠️ [Link to full video explanation!](https://youtu.be/TTSWAxGN17o?si=Iocnwy4HXKhynKCc)
+> ⚠️ [Watch the full tutorial video on YouTube!](https://youtu.be/TTSWAxGN17o?si=Iocnwy4HXKhynKCc)
 
 ---
 
 ## Registering for SkyPrompt Events
 
-Before you can send or receive prompt events, you must register your script or quest for SkyPrompt events.
-
 ### Register
+Before you can send or receive prompt events, you must register your script for SkyPrompt events. <br>
+This way, your script will become a client and it will get a client ID.<br>
+You will need this client ID to be able to use the API functions.<br>
 
-```papyrus
-int clientID = SkyPrompt.RegisterForSkyPromptEvent(myQuestOrScript)
+```cpp
+int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form)
 ```
-
 - **Returns**: A unique client ID for your script.
-- **Parameter**: `myQuestOrScript` is the script or quest object you want to receive events on.
+> ⚠️Make sure the client ID returned here is non-zero!
+- **Parameter**: `akForm` is the script/Form you want to receive events on.
+>⚠️
+Note that we are giving a Form above. <br>
+Essentially the Form becomes the client and SkyPrompt matches the Form with the client ID.<br>
+SkyPrompt will yield only one unique client ID per unique Form.<br>
+Recommended: Use a Quest Form to register, so the logic is centralized and global.
 
 ### Unregister
 
-```papyrus
-bool success = SkyPrompt.UnregisterFromSkyPromptEvent(myQuestOrScript)
+```cpp
+bool success = SkyPrompt.UnregisterFromSkyPromptEvent(self as Form)
 ```
 
 ---
 
 ## Sending a Prompt
 
-To display a prompt to the player:
+To display a prompt:
 
-```papyrus
+```cpp
 bool success = SkyPrompt.SendPrompt(
     int clientID,
     string text,
@@ -47,20 +54,21 @@ bool success = SkyPrompt.SendPrompt(
 
 - **clientID**: The ID returned by `RegisterForSkyPromptEvent`.
 - **text**: The prompt text to display.
-- **eventID**: An integer to identify the event.
-- **actionID**: An integer to identify the action.
-- **promptType**: The type of prompt (0 = SinglePress, 1 = Hold, 2 = HoldAndKeep).
-- **refForm**: (Optional) The form the prompt is attached to.
-- **devices**: Array of input device enums.
-- **keys**: Array of key codes, one for each device.
+- **eventID**: An integer to identify the prompt. Used to set the row position of the prompt.
+- **actionID**: An integer to identify the prompt. Used to set the position of the prompt in the same row when multiple prompts are stacked in the same row.
+- **promptType**: The type of prompt.
+> **Note**: The list of Prompt types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Types).
+- **refForm**: The object reference the prompt is attached to. Can be `None`.
+- **devices**: Array of input device enums. Can be empty.
+- **keys**: Array of key codes, one for each device. Can be empty.
 
-> **Note**: `devices` and `keys` must be the same length.
+> **Note**: `devices` and `keys` must be the same length. The list of devices and keys can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Devices-and-Key-Codes).<br>
 
 ---
 
 ## Removing a Prompt
 
-```papyrus
+```cpp
 SkyPrompt.RemovePrompt(int clientID, int eventID, int actionID)
 ```
 
@@ -70,14 +78,15 @@ SkyPrompt.RemovePrompt(int clientID, int eventID, int actionID)
 
 Your script will receive the `OnSkyPromptEvent` event when the player interacts with a prompt:
 
-```papyrus
+```cpp
 Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY)
     ; Handle the event here
 EndEvent
 ```
 
 - **clientID**: The client ID for your script.
-- **eventType**: The type of event (see below).
+> ⚠️ Make sure `clientID` belongs to your mod!
+- **eventType**: The type of event.
 > The full list of event types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Event-Types).
 - **eventID**, **actionID**: Identifiers you specified.
 - **deltaX**, **deltaY**: Analog input deltas from mouse or thumbstick movement (0 otherwise).
@@ -86,20 +95,20 @@ EndEvent
 
 ## Example
 
-```papyrus
+```cpp
 Scriptname MyPromptScript extends Quest
 
 int myClientID
 
 Event OnInit()
-    myClientID = SkyPrompt.RegisterForSkyPromptEvent(self)
-    
+    myClientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form)
+
     int[] devices = new int[1]
     int[] keys = new int[1]
     devices[0] = 0 ; Keyboard
-    keys[0] = 49 ; Key code for '1'
-    
-    SkyPrompt.SendPrompt(myClientID, "Press 1 to continue", 100, 0, 0, None, devices, keys)
+    keys[0] = 59 ; Key code for '1'
+
+    SkyPrompt.SendPrompt(myClientID, "Press 1 to continue", 0, 0, 1, None, devices, keys)
 EndEvent
 
 Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY)
@@ -109,3 +118,5 @@ Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, f
     endif
 EndEvent
 ```
+
+---
