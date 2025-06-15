@@ -21,7 +21,7 @@ public:
 
 > I recommend implementing your `PromptSink` as a [singleton](https://github.com/qudix/skse-qui/blob/main/src/c%2B%2B/General/Singleton.hpp)!
 
-### `GetPrompts`:
+### `GetPrompts`
 SkyPrompt needs to be able to retrieve your prompts. <br>
 Store them somewhere in your program inside containers (array, vector) and make sure that they stay alive throughout the program, e.g.
 ```c++
@@ -32,7 +32,7 @@ Then you can e.g.
 std::span<const SkyPromptAPI::Prompt> GetPrompts() const override {return your_prompts;}
 ```
 
-#### `SkyPromptAPI::Prompt`:
+#### `SkyPromptAPI::Prompt`
 * **text**:
 (*Required*) The message or label shown to the player in the prompt UI.
 * **eventID**:
@@ -73,10 +73,10 @@ struct Prompt {
 };
 ```
 
-### `ProcessEvent`:
+### `ProcessEvent`
 Once you have sent some prompts, SkyPrompt will inform you how the user has interacted with those by sending events to your `PromptSink`, whose `GetPrompts` method yields the corresponding prompts.
 
-#### `SkyPromptAPI::PromptEvent`:
+#### `SkyPromptAPI::PromptEvent`
 * **prompt**: This is a Prompt object that contains all the information about the prompt that triggered the event.
 * **type**: This is a PromptEventType value that indicates what kind of event occurred for the prompt
 > see here
