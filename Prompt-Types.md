@@ -1,0 +1,23 @@
+# PromptType
+
+The `PromptType` specifies the type of the prompt you are sending to the player.<br>
+It determines the input action required for the prompt to be accepted. <br>
+This enables designing prompts for different interaction styles.
+
+## Full List of the Types
+
+### 0 = `kSinglePress`
+- The player must press the assigned button or key once.
+- Most common interaction type.
+- Suitable for simple actions like **Open**, **Activate**, or **Confirm**.
+
+### 1 = `kHold`
+- The player must press and hold the assigned button or key briefly.
+- Holding the button will cause a progress circle to progress, until it completes the circle and the prompt is counted as accepted.
+- Prevents accidental activation.
+- Suitable for actions like **Delete**, **Drop**, or **Dangerous Action**.
+
+### 2 = `kHoldAndKeep`
+- The player must press and continuously hold the button or key.
+- The prompt remains active only while the button is held and the progress circle is complete.
+- Suitable for actions like **Charge**, **Aim**, or **Maintain**.
