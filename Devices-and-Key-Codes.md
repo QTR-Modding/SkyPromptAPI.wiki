@@ -21,9 +21,10 @@ There are also some custom keys defined in SkyPrompt:
 ### 283 = `kMouseMove`
 In case you want to tie your prompt to mouse moves.
 
-### 284 = `kThumbstickMove`
+### 284 = `kThumbstickMoveL`
+### 285 = `kThumbstickMoveL`
 In case you want to tie your prompt to thumbstick moves.
 
-### 285 = `kSkyrim`
+### 286 = `kSkyrim`
 This is a pseudo-button (Seal of Akatosh), i.e., it will be displayed on the screen, but it will not block any user inputs.<br>
 You can use this e.g., to display hints on the screen.
