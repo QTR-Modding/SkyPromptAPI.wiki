@@ -6,9 +6,11 @@ Welcome to the SkyPrompt API tutorial! This guide will help you integrate SkyPro
 * You must have access to the [SkyPrompt API header](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/include/SkyPrompt/API.hpp) and ensure [SkyPrompt](https://www.nexusmods.com/skyrimspecialedition/mods/148703) is installed for users.
 
 ## 1. Include the API
+In order to use SkyPrompt in your mod, you will need to include the API header in your project.
 ```c++
 #include "SkyPrompt/API.hpp"
 ```
+You can obtain this by either copy-pasting or via vcpkg port. Follow the instructions in the [README](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/README.md) for the latter.
 
 ## 2. Implement a PromptSink
 ```c++
