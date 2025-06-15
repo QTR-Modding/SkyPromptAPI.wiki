@@ -49,7 +49,7 @@ std::span<const SkyPromptAPI::Prompt> GetPrompts() const override {return your_p
 * **button_key**:
 (*Optional*) A list of input device/button pairs that can trigger this prompt (e.g., keyboard key, gamepad button). <br>
 This allows custom keys for prompts. The default keys will be used if not provided. The user can change the default keys in the in-game menu.
-> See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Types) for the full list of key codes.
+> See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Devices-and-Key-Codes) for the full list of key codes.
 * **text_color**:
 (*Optional*) The color of the prompt text, in RGBA format (default is white: 0xFFFFFFFF).
 
