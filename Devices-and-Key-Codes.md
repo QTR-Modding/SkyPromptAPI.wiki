@@ -22,7 +22,7 @@ There are also some custom keys defined in SkyPrompt:
 In case you want to tie your prompt to mouse moves.
 
 ### 284 = `kThumbstickMoveL`
-### 285 = `kThumbstickMoveL`
+### 285 = `kThumbstickMoveR`
 In case you want to tie your prompt to thumbstick moves.
 
 ### 286 = `kSkyrim`
