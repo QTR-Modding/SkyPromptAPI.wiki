@@ -2,11 +2,13 @@
 
 The SkyPrompt Papyrus API allows you to create, display, and manage interactive prompts from Papyrus scripts. <br>
 This enables mod authors to add custom UI prompts and handle user input directly from their scripts.<br>
-Do not forget to have [SkyPrompt](https://www.nexusmods.com/skyrimspecialedition/mods/148703) installed to use the API.
+Do not forget to install [SkyPrompt](https://www.nexusmods.com/skyrimspecialedition/mods/148703) to use the API.
 
 > ⚠️ [Watch the full tutorial video on YouTube!](https://youtu.be/TTSWAxGN17o?si=Iocnwy4HXKhynKCc)
 
 ---
+## API functions
+The API functions made available by the SkyPrompt API can be found in [SkyPrompt's main file](https://www.nexusmods.com/skyrimspecialedition/mods/148703?tab=files) at Scripts/Source/SkyPrompt.psc.
 
 ## Registering for SkyPrompt Events
 
@@ -23,7 +25,7 @@ int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form)
 - **Parameter**: `akForm` is the script/Form you want to receive events on.
 >⚠️
 Note that we are giving a Form above. <br>
-Essentially the Form becomes the client and SkyPrompt matches the Form with the client ID.<br>
+Essentially, the Form becomes the client and SkyPrompt matches the Form with the client ID.<br>
 SkyPrompt will yield only one unique client ID per unique Form.<br>
 Recommended: Use a Quest Form to register, so the logic is centralized and global.
 
