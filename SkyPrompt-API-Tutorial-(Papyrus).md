@@ -115,17 +115,17 @@ Scriptname MyPromptScript extends Quest
 int myClientID
 
 Event OnInit()
-    myClientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form)
+    myClientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form, 2, 0)
 
     int[] devices = new int[1]
     int[] keys = new int[1]
     devices[0] = 0 ; Keyboard
     keys[0] = 59 ; Key code for '1'
 
-    SkyPrompt.SendPrompt(myClientID, "Press 1 to continue", 0, 0, 1, None, devices, keys)
+    SkyPrompt.SendPrompt(myClientID, "Press 1 to continue", 0, 0, 1, None, devices, keys, 0.0)
 EndEvent
 
-Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY)
+Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY, float progress)
     if eventType == 0 ; Accepted
         Debug.Notification("Prompt accepted!")
         SkyPrompt.RemovePrompt(clientID, eventID, actionID)
