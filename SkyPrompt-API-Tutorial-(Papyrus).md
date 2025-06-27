@@ -92,7 +92,7 @@ SkyPrompt.RemovePrompt(int clientID, int eventID, int actionID)
 Your script will receive the `OnSkyPromptEvent` event when the player interacts with a prompt:
 
 ```cpp
-Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY)
+Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY, float progress)
     ; Handle the event here
 EndEvent
 ```
@@ -103,6 +103,7 @@ EndEvent
 > The full list of event types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Event-Types).
 - **eventID**, **actionID**: Identifiers you specified.
 - **deltaX**, **deltaY**: Analog input deltas from mouse or thumbstick movement (0 otherwise).
+- **progress**: Filled fraction of the progress circle, if you are using this feature.
 
 ---
 
