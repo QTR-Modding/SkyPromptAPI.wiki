@@ -11,13 +11,21 @@ This enables designing prompts for different interaction styles.
 - Most common interaction type.
 - Suitable for simple actions like **Open**, **Activate**, or **Confirm**.
 
+![kSinglePress](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/resources/gifs/kSinglePress.gif)
+
+
 ### 1 = `kHold`
 - The player must press and hold the assigned button or key briefly.
-- Holding the button will cause a progress circle to progress, until it completes the circle and the prompt is counted as accepted.
+- Holding the button will cause a progress circle to fill until it completes the circle, and the prompt will be counted as accepted.
 - Prevents accidental activation.
 - Suitable for actions like **Delete**, **Drop**, or **Dangerous Action**.
+
+![kHold](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/resources/gifs/kHold.gif)
+
 
 ### 2 = `kHoldAndKeep`
 - The player must press and continuously hold the button or key.
 - The prompt remains active only while the button is held and the progress circle is complete.
 - Suitable for actions like **Charge**, **Aim**, or **Maintain**.
+
+![kSinglePress](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/resources/gifs/kHoldAndKeep.gif)
