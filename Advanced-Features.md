@@ -15,7 +15,7 @@ You can take control of the progress circle that will appear around your button 
 Values larger than 0 and smaller than 1 will set the progress circle to that fraction of the complete circle.
 
 ### Values in ℝ ∖ ℤ ###
-You can give numbers that are not whole numbers to trigger special instructions to SkyPrompt.
+You can give numbers that are not whole numbers (non-integers) to trigger special instructions to SkyPrompt.
 SkyPrompt will map these numbers to an integer and a fractional part:
 $x \mapsto (z, r) \in ℤ \oplus (0, 1)$,
 where the integer part will be a **multiplier** and the fractional part the **fraction** of the full circle as before.
