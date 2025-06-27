@@ -52,6 +52,8 @@ This allows custom keys for prompts. The default keys will be used if not provid
 > See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Devices-and-Key-Codes) for the full list of key codes.
 * **text_color**:
 (*Optional*) The color of the prompt text, in RGBA format (default is white: 0xFFFFFFFF).
+* **progress**:
+(*Optional*) The fraction of the progress circle. See Advanced Features documentation for more info.
 
 ```c++
 using EventID = uint16_t;
@@ -66,12 +68,15 @@ struct Prompt {
     RE::FormID refid;
     std::span<const std::pair<RE::INPUT_DEVICE, ButtonID>> button_key;
     uint32_t text_color;
+    float progress;
+    explicit Prompt(const std::string_view a_text="", const EventID a_eventID=0, const ActionID a_actionID=0,
+        const PromptType a_type=PromptType::kSinglePress, const RE::FormID a_refid=0, 
+        const std::span<const std::pair<RE::INPUT_DEVICE, ButtonID>> a_button_key={}, const uint32_t a_text_color=0xFFFFFFFF, 
+        const float a_progress=0.f):
+	text(a_text), eventID(a_eventID), actionID(a_actionID), type(a_type), refid(a_refid), button_key(a_button_key), 
+        text_color(a_text_color), progress(a_progress) {}
+    };
 
-    explicit Prompt(const std::string_view a_text = "", const EventID a_eventID = 0, const ActionID a_actionID = 0,
-                    const PromptType a_type = PromptType::kSinglePress, const RE::FormID a_refid = 0,
-                    const std::span<const std::pair<RE::INPUT_DEVICE, ButtonID>> a_button_key = {},
-                    const uint32_t a_text_color = 0xFFFFFFFF) :
-	    text(a_text), eventID(a_eventID), actionID(a_actionID), type(a_type), refid(a_refid), button_key(a_button_key), text_color(a_text_color) {}
 };
 ```
 
