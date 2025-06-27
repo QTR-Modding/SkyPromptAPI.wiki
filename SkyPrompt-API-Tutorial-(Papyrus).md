@@ -18,7 +18,7 @@ This way, your script will become a client and it will get a client ID.<br>
 You will need this client ID to be able to use the API functions.<br>
 
 ```cpp
-int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form)
+int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form, int a_major, int a_minor)
 ```
 - **Returns**: A unique client ID for your script.
 > ⚠️Make sure the client ID returned here is non-zero!
@@ -28,6 +28,15 @@ Note that we are giving a Form above. <br>
 Essentially, the Form becomes the client and SkyPrompt matches the Form with the client ID.<br>
 SkyPrompt will yield only one unique client ID per unique Form.<br>
 Recommended: Use a Quest Form to register, so the logic is centralized and global.
+
+- **Parameter**: `a_major` is the major version of the SkyPrompt API that your script is designed to use.<br>
+This is visible in the script source that is shipped with SkyPrompt.<br>
+It allows detecting API version mismatch. <br>
+In a case of mismatch, your script will receive `0` as `clientID`, and you will need to update your script.
+
+- **Parameter**: `a_minor` is the minor version of the SkyPrompt API that your script is designed to use.<br>
+This is visible in the script source that is shipped with SkyPrompt.<br>
+It allows SkyPrompt to enable backwards compatibility features in case of a mismatch between your script and the current API version.
 
 ### Unregister
 
@@ -50,7 +59,8 @@ bool success = SkyPrompt.SendPrompt(
     int promptType,
     Form refForm,
     int[] devices,
-    int[] keys
+    int[] keys,
+    float progress
 )
 ```
 
@@ -63,6 +73,7 @@ bool success = SkyPrompt.SendPrompt(
 - **refForm**: The object reference the prompt is attached to. Can be `None`.
 - **devices**: Array of input device enums. Can be empty.
 - **keys**: Array of key codes, one for each device. Can be empty.
+- **progress**: It allows you to take control of the progress circle (see the Advanced Features documentation for more info). Give `0.0` if you do not need this feature.
 
 > **Note**: `devices` and `keys` must be the same length. The list of devices and keys can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Devices-and-Key-Codes).<br>
 
