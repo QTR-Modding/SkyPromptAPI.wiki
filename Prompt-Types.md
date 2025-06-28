@@ -10,6 +10,7 @@ This enables designing prompts for different interaction styles.
 - The player must press the assigned button or key once.
 - Most common interaction type.
 - Suitable for simple actions like **Open**, **Activate**, or **Confirm**.
+>⚠️ The user cannot decline `kSinglePress` prompts (see `kDecline` in [PromptEventTypes](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Event-Types))!
 
 ![kSinglePress](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/resources/gifs/kSinglePress.gif)
 
