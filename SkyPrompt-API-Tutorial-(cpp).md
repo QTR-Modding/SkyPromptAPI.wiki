@@ -51,7 +51,7 @@ std::span<const SkyPromptAPI::Prompt> GetPrompts() const override {return your_p
 This allows custom keys for prompts. The default keys will be used if not provided. The user can change the default keys in the in-game menu.
 > See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Devices-and-Key-Codes) for the full list of key codes.
 * **text_color**:
-(*Optional*) The color of the prompt text, in RGBA format (default is white: 0xFFFFFFFF).
+(*Optional*) The color of the prompt text, in ABGR format (default is white: 0xFFFFFFFF).
 * **progress**:
 (*Optional*) The fraction of the progress circle. See Advanced Features documentation for more info.
 
