@@ -123,6 +123,9 @@ SkyPromptAPI::SendPrompt(your_PromptSinkPtr, your_clientID);
 ```c++
 SkyPromptAPI::RemovePrompt(your_PromptSinkPtr, your_clientID);
 ```
+> ⚠️⚠️⚠️**Important**⚠️⚠️⚠️<br>
+If you are deleting your sink, you MUST call RemovePrompt BEFORE deleting your sink! <br>
+Failing to do so will result in CTD!
 
 ## 6. Handling Prompt Events
 Once you send your prompts, the user can interact with these by pressing the corresponding button.
