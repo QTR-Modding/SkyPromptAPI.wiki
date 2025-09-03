@@ -1,4 +1,4 @@
-# What's Changed?
+# Whats Changed?
 
 ## API 1.0 -> 2.0
 Added a new `progress` field.
