@@ -1,5 +1,7 @@
 ### Theme JSON – Simple Guide
 
+> Themes are currently only available in the C++ API (not Papyrus)!
+
 A “theme” is a .json file that tells SkyPrompt how the prompts should look (position, size, colors, effects, etc.).  
 You can edit these with any text editor (Notepad, VS Code, etc.).
 
