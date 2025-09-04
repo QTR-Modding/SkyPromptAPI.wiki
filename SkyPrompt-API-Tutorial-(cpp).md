@@ -147,7 +147,7 @@ void ProcessEvent(SkyPromptAPI::PromptEvent event) const override {
 ## (Optional) Requesting a Theme
 
 You can assign a custom visual theme to your ClientID so your prompts use a different layout, fonts, animation speeds, alignment (vertical, horizontal, radial, etc.), and special effects.<br>
-For special effects, see [SkyPrompt-Addon wiki](https://github.com/QTR-Modding/SkyPromptAddOn/wiki).
+Themes are implemented via JSON files. See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/How-to-create-Themes%3F) for how to create these.
 
 ```c++
 bool ok = SkyPromptAPI::RequestTheme(clientID, "MyThemeFileName");
@@ -167,80 +167,14 @@ Key points:
   - `themeName` empty
   - Theme not found in the loaded set
 
-### Theme JSON – Simple Guide
-
-A “theme” is a .json file that tells SkyPrompt how the prompts should look (position, size, colors, effects, etc.).  
-You can edit these with any text editor (Notepad, VS Code, etc.).
-
-Put your theme files here:
-`Data\SKSE\Plugins\SkyPrompt\themes\`
-
-The filename (without `.json`) MUST match the `"name"` inside the file.  
-Example: File `MyTheme.json` must contain `"name": "MyTheme"`.
-
----
-
-#### Basic Info
-
-| Field | What it is |
-|-------|------------|
-| name | A name for your theme |
-| description | A short explanation |
-| author | Your name or nickname |
-| version | Your version label |
-
-#### Position on Screen
-
-| Field | What it does | Typical Values |
-|-------|--------------|----------------|
-| xPercent | Horizontal placement (0 = far left, 1 = far right) | 0.85 (near right) |
-| yPercent | Vertical placement (0 = top, 1 = bottom) | 0.85 (lower area) |
-| marginX | Extra left/right offset (added after xPercent) | 0–40 |
-| marginY | Extra up/down offset | 0–40 |
-
-#### Size & Spacing
-
-| Field | What it does |
-|-------|--------------|
-| prompt_size | General size of the prompt buttons/text |
-| icon2font_ratio | Makes icons bigger or smaller vs the text (1.0 = same size) |
-| linespacing | Space between prompts |
-
-#### Look & Feel
-
-| Field | What it does |
-|-------|--------------|
-| font_name | The font to use (must be installed by the mod) |
-| font_shadow | Strength of a soft shadow behind text (0 = none, higher = stronger) |
-| prompt_alignment | How prompts are arranged: "vertical", "horizontal", or "radial" |
-| fadeSpeed | How quickly prompts fade in/out (smaller = slower) |
-| progress_speed | How fast a “hold” / progress circle fills |
-
-#### Special Visual Effects (Advanced – AddOn Needed)
-
-If you use the [SkyPrompt AddOn](https://github.com/QTR-Modding/SkyPromptAddOn/wiki), you can enable extra visual effects.
-
-| Field | What it does |
-|-------|--------------|
-| special_effect | Which effect to use (0 = none). Other numbers = different effects. |
-| special_integers | Extra numbers the effect uses (e.g. colors). |
-| special_floats | Extra decimal numbers (offsets, speeds, etc.). |
-| special_bools | True/False switches to turn parts of an effect on/off. |
-| special_strings | Extra text parameters (rarely needed). |
-
-See [SkyPrompt-Addon wiki](https://github.com/QTR-Modding/SkyPromptAddOn/wiki) for more info.
-
----
-
 ### Example
 
-SkyPrompt is shipped with example theme files. Please see those or other mods that use the theme feature.
+SkyPrompt switches between its Tutorial and Default themes. See source code.
 
 ### Tips
 
 - You can remove any field you don’t use; defaults will be applied.
-- To update a theme while the game is running: save the file, then have your mod call `RequestTheme` again with its name.
-- If you don’t call `RequestTheme`, the default theme is used.
+- If you switch between themes via `RequestTheme` using the same client ID, make sure to specify all JSON fields you intend to use in all your theme files.
 
 ## Example
 An example usage of SkyPrompt can be found here: [(header)](https://github.com/QTR-Modding/SkyPrompt/blob/main/include/Tutorial.h) and [(cpp)](https://github.com/QTR-Modding/SkyPrompt/blob/main/src/Tutorial.cpp). <br>
