@@ -6,9 +6,6 @@ You can edit these with any text editor (Notepad, VS Code, etc.).
 Put your theme files here:
 `Data\SKSE\Plugins\SkyPrompt\themes\`
 
-The filename (without `.json`) MUST match the `"name"` inside the file.  
-Example: File `MyTheme.json` must contain `"name": "MyTheme"`.
-
 ---
 
 #### Basic Info
