@@ -29,5 +29,7 @@ This enables designing prompts for different interaction styles.
 - The prompt remains active only while the button is held and the progress circle is complete.
 - Suitable for actions like **Charge**, **Aim**, or **Maintain**.
 
+![kHoldAndKeep](https://github.com/QTR-Modding/SkyPromptAPI/raw/main/resources/gifs/kHoldAndKeep.gif)
+
 ### 3 = `kHint`
 - Same as `kSinglePress`, but it does not block device inputs.
