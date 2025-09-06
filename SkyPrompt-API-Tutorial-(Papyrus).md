@@ -107,7 +107,7 @@ EndEvent
 
 ---
 
-## Example
+### Example
 
 ```papyrus
 Scriptname MyPromptScript extends Quest
