@@ -32,9 +32,17 @@ Put your theme files here:
 
 | Field | What it does |
 |-------|--------------|
+| n_max_buttons | Maximum number of (not-stacked) prompts to display |
 | prompt_size | General size of the prompt buttons/text |
 | icon2font_ratio | Makes icons bigger or smaller vs the text (1.0 = same size) |
 | linespacing | Space between prompts |
+
+> ⚠️**Important**⚠️<br>
+Please use the `n_max_buttons` setting wisely!<br>
+SkyPrompt by default limits this to 4.<br>
+The reason for this is not to block an excessive number of buttons that will harm the user experience, especially for gamepad users!<br>
+If you are blocking more than 4 buttons, please reconsider your design!<br>
+This option is made available to mod authors who need to display more than 4 buttons <u>**whose inputs are not blocked**</u>, e.g. by using the Seal of Akatosh "button" or the prompt type `kHint`.
 
 #### Look & Feel
 
