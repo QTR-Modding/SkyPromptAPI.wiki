@@ -162,8 +162,3 @@ Event OnInit()
     endif
 EndEvent
 ```
-
-### Tips
-
-- You can remove any field you don’t use; defaults will be applied.
-- If you switch between themes via `RequestTheme` using the same client ID, make sure to specify all JSON fields you intend to use in all your theme files.
