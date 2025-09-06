@@ -17,7 +17,7 @@ Before you can send or receive prompt events, you must register your script for 
 This way, your script will become a client and it will get a client ID.<br>
 You will need this client ID to be able to use the API functions.<br>
 
-```cpp
+```papyrus
 int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form, int a_major, int a_minor)
 ```
 - **Returns**: A unique client ID for your script.
@@ -40,7 +40,7 @@ It allows SkyPrompt to enable backwards compatibility features in case of a mism
 
 ### Unregister
 
-```cpp
+```papyrus
 bool success = SkyPrompt.UnregisterFromSkyPromptEvent(self as Form)
 ```
 
@@ -50,7 +50,7 @@ bool success = SkyPrompt.UnregisterFromSkyPromptEvent(self as Form)
 
 To display a prompt:
 
-```cpp
+```papyrus
 bool success = SkyPrompt.SendPrompt(
     int clientID,
     string text,
@@ -81,7 +81,7 @@ bool success = SkyPrompt.SendPrompt(
 
 ## Removing a Prompt
 
-```cpp
+```papyrus
 SkyPrompt.RemovePrompt(int clientID, int eventID, int actionID)
 ```
 
@@ -91,7 +91,7 @@ SkyPrompt.RemovePrompt(int clientID, int eventID, int actionID)
 
 Your script will receive the `OnSkyPromptEvent` event when the player interacts with a prompt:
 
-```cpp
+```papyrus
 Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, float deltaX, float deltaY, float progress)
     ; Handle the event here
 EndEvent
@@ -109,7 +109,7 @@ EndEvent
 
 ## Example
 
-```cpp
+```papyrus
 Scriptname MyPromptScript extends Quest
 
 int myClientID
@@ -133,4 +133,37 @@ Event OnSkyPromptEvent(int clientID, int eventType, int eventID, int actionID, f
 EndEvent
 ```
 
----
+## Using Themes
+
+You can assign a custom visual theme to your ClientID so your prompts use a different layout, fonts, animation speeds, alignment (vertical, horizontal, radial, etc.), and special effects.<br>
+Themes are implemented via JSON files. See [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/How-to-create-Themes%3F) for how to create these.
+
+### Example
+
+Minimal quest script snippet that uses the JSON file **SkyPromptTestScriptTheme.json**.
+
+```papyrus
+scriptName SkyPromptTestScript extends Quest
+
+Int clientID = 0
+
+Event OnInit()
+    clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form,2,0)
+    if (clientID == 0)
+        Debug.Notification("SkyPrompt test failed to register")
+        return
+    Else
+        Debug.Notification("SkyPrompt test registered successfully" + clientID)
+        if (SkyPrompt.RequestTheme(clientID, "SkyPromptTestScriptTheme"))
+            Debug.Notification("SkyPrompt test theme requested successfully")
+        else
+            Debug.Notification("SkyPrompt test theme request failed")
+        endif
+    endif
+EndEvent
+```
+
+### Tips
+
+- You can remove any field you don’t use; defaults will be applied.
+- If you switch between themes via `RequestTheme` using the same client ID, make sure to specify all JSON fields you intend to use in all your theme files.
