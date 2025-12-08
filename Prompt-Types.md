@@ -38,4 +38,4 @@ This enables designing prompts for different interaction styles.
 - Same as `kHold`, but it does not block device inputs.
 
 ### 5 = `kHoldAndKeep`
-- Same as `kHold`, but it does not block device inputs.
+- Same as `kHoldAndKeep`, but it does not block device inputs.
