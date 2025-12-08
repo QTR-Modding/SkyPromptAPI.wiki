@@ -33,3 +33,9 @@ This enables designing prompts for different interaction styles.
 
 ### 3 = `kHint`
 - Same as `kSinglePress`, but it does not block device inputs.
+
+### 4 = `kHintHold`
+- Same as `kHold`, but it does not block device inputs.
+
+### 5 = `kHoldAndKeep`
+- Same as `kHold`, but it does not block device inputs.
