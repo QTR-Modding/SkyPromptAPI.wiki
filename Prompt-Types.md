@@ -37,5 +37,5 @@ This enables designing prompts for different interaction styles.
 ### 4 = `kHintHold`
 - Same as `kHold`, but it does not block device inputs.
 
-### 5 = `kHoldAndKeep`
+### 5 = `kHintHoldAndKeep`
 - Same as `kHoldAndKeep`, but it does not block device inputs.
