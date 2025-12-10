@@ -119,6 +119,8 @@ SkyPrompt will then acquire your prompts with the `GetPrompts` method of your `P
 SkyPromptAPI::SendPrompt(your_PromptSinkPtr, your_clientID);
 ```
 
+> ⚠️ Text values can use `$LocalizationKeys` to hook into the game's built-in translation system for multi-language support.
+
 ## Removing Prompts
 ```c++
 SkyPromptAPI::RemovePrompt(your_PromptSinkPtr, your_clientID);
@@ -126,8 +128,6 @@ SkyPromptAPI::RemovePrompt(your_PromptSinkPtr, your_clientID);
 > ⚠️⚠️⚠️**Important**⚠️⚠️⚠️<br>
 If you are deleting your sink, you MUST call RemovePrompt BEFORE deleting your sink! <br>
 Failing to do so will result in CTD!
-
-> ⚠️ Text values can use `$LocalizationKeys` to hook into the game's built-in translation system for multi-language support.
 
 ## Handling Prompt Events
 Once you send your prompts, the user can interact with these by pressing the corresponding button.
