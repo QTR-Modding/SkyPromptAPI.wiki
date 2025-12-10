@@ -37,6 +37,7 @@ std::span<const SkyPromptAPI::Prompt> GetPrompts() const override {return your_p
 #### `SkyPromptAPI::Prompt`
 * **text**:
 (*Required*) The message or label shown to the player in the prompt UI.
+> ⚠️ Text values can use `$LocalizationKeys` to hook into the game's built-in translation system for multi-language support.
 * **eventID**:
 (*Required*) An identifier for the prompt. Used to set its row position.
 * **actionID**:
@@ -118,8 +119,6 @@ SkyPrompt will then acquire your prompts with the `GetPrompts` method of your `P
 ```c++
 SkyPromptAPI::SendPrompt(your_PromptSinkPtr, your_clientID);
 ```
-
-> ⚠️ Text values can use `$LocalizationKeys` to hook into the game's built-in translation system for multi-language support.
 
 ## Removing Prompts
 ```c++
