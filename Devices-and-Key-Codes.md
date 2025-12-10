@@ -14,7 +14,10 @@ You have the option to provide custom keys for each device.
 
 # Keycodes
 
-The list of keycodes can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/Keycodes).
+The list of keycodes can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/blob/main/Keycodes). <br>
+These keycodes map directly to the ones in CommonLib (e.g., in the REX::WIN32, etc. namespaces), making them especially convenient for SKSE DLL mod authors.
+
+As of [v2.3.8 of SkyPrompt](https://github.com/QTR-Modding/SkyPrompt/releases/tag/v2.3.8), [DXScanCodes](https://ck.uesp.net/wiki/Input_Script#DXScanCodes) can also be used.
 
 
 There are also some custom keys defined in SkyPrompt:
