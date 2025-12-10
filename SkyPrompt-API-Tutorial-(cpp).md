@@ -127,6 +127,8 @@ SkyPromptAPI::RemovePrompt(your_PromptSinkPtr, your_clientID);
 If you are deleting your sink, you MUST call RemovePrompt BEFORE deleting your sink! <br>
 Failing to do so will result in CTD!
 
+> ⚠️ Text values can use `$LocalizationKeys` to hook into the game's built-in translation system for multi-language support.
+
 ## Handling Prompt Events
 Once you send your prompts, the user can interact with these by pressing the corresponding button.
 There are different types of interactions possible depending on the `PromptType` of your prompts.
