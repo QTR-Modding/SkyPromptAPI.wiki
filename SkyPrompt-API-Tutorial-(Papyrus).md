@@ -152,7 +152,8 @@ Themes are implemented via JSON files. See [here](https://github.com/QTR-Modding
 ### Example
 
 Minimal quest script snippet that uses the JSON file **SkyPromptTestScriptTheme.json**.<br>
-Make sure to give the name of the theme file **without** the extension `.json`.
+Make sure to give the name of the theme file **without** the extension `.json`. <br>
+Please also check the "Key Points" section [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/SkyPrompt-API-Tutorial-(cpp)#optional-requesting-a-theme).
 
 ```papyrus
 scriptName SkyPromptTestScript extends Quest
