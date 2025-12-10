@@ -18,7 +18,7 @@ This way, your script will become a client and it will get a client ID.<br>
 You will need this client ID to be able to use the API functions.<br>
 
 ```papyrus
-int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form, int a_major, int a_minor)
+int clientID = SkyPrompt.RegisterForSkyPromptEvent(self as Form)
 ```
 - **Returns**: A unique client ID for your script.
 > ⚠️Make sure the client ID returned here is non-zero!
@@ -28,15 +28,6 @@ Note that we are giving a Form above. <br>
 Essentially, the Form becomes the client and SkyPrompt matches the Form with the client ID.<br>
 SkyPrompt will yield only one unique client ID per unique Form.<br>
 Recommended: Use a Quest Form to register, so the logic is centralized and global.
-
-- **Parameter**: `a_major` is the major version of the SkyPrompt API that your script is designed to use.<br>
-This is visible in the script source that is shipped with SkyPrompt.<br>
-It allows detecting API version mismatch. <br>
-In a case of mismatch, your script will receive `0` as `clientID`, and you will need to update your script.
-
-- **Parameter**: `a_minor` is the minor version of the SkyPrompt API that your script is designed to use.<br>
-This is visible in the script source that is shipped with SkyPrompt.<br>
-It allows SkyPrompt to enable backwards compatibility features in case of a mismatch between your script and the current API version.
 
 ### Unregister
 
@@ -48,19 +39,37 @@ bool success = SkyPrompt.UnregisterFromSkyPromptEvent(self as Form)
 
 ## Sending a Prompt
 
-To display a prompt:
+Prompts can be displayed with:
+
+### 1. Specified keys for respective devices:
 
 ```papyrus
 bool success = SkyPrompt.SendPrompt(
-    int clientID,
+    Int clientID,
     string text,
-    int eventID,
-    int actionID,
-    int promptType,
+    Int eventID,
+    Int actionID,
+    Int promptType,
     Form refForm,
-    int[] devices,
-    int[] keys,
-    float progress
+    Int[] devices,
+    Int[] keys,
+    float progress=0.0
+)
+```
+
+### 2. The game's control mapping:
+
+```papyrus
+bool success = SkyPrompt.SendPromptForControl(
+    Int clientID,
+    string text,
+    Int eventID,
+    Int actionID,
+    Int promptType,
+    Form refForm,
+    String controlName,
+    Int contextID=0,
+    float progress=0.0
 )
 ```
 
@@ -68,14 +77,17 @@ bool success = SkyPrompt.SendPrompt(
 - **text**: The prompt text to display.
 - **eventID**: An integer to identify the prompt. Used to set the row position of the prompt.
 - **actionID**: An integer to identify the prompt. Used to set the position of the prompt in the same row when multiple prompts are stacked in the same row.
-- **promptType**: The type of prompt.
-> **Note**: The list of Prompt types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Types).
+- **promptType**: The type of prompt. The list of Prompt types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Types).
 - **refForm**: The object reference the prompt is attached to. Can be `None`.
 - **devices**: Array of input device enums. Can be empty.
 - **keys**: Array of key codes, one for each device. Can be empty.
-- **progress**: It allows you to take control of the progress circle (see the Advanced Features documentation for more info). Give `0.0` if you do not need this feature.
+- **controlName**: Name of the control. See [here](https://ck.uesp.net/wiki/GetMappedKey_-_Input#Parameters) or [here](https://github.com/QTR-Modding/CommonLibSSE-NG/blob/7d97ad2a224e6b1dd27adaf10eb0bd68e3133207/include/RE/U/UserEvents.h#L66).
+- **contextID**: (Optional, default: `0`) Context for the input. You will mostly need `Gameplay`, which is `0`. See [here](https://github.com/QTR-Modding/CommonLibSSE-NG/blob/7d97ad2a224e6b1dd27adaf10eb0bd68e3133207/include/RE/U/UserEvents.h#L13) for the full list. 
+- **progress**: (Optional, default: `0.0`) It allows you to take control of the progress circle (see the Advanced Features documentation for more info).
 
 > **Note**: `devices` and `keys` must be the same length. The list of devices and keys can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Devices-and-Key-Codes).<br>
+
+> ⚠️ Text values can use `$LocalizationKeys` to hook into the game's built-in translation system for multi-language support.
 
 ---
 
@@ -99,8 +111,7 @@ EndEvent
 
 - **clientID**: The client ID for your script.
 > ⚠️ Make sure `clientID` belongs to your mod!
-- **eventType**: The type of event.
-> The full list of event types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Event-Types).
+- **eventType**: The type of event. The full list of event types can be found [here](https://github.com/QTR-Modding/SkyPromptAPI/wiki/Prompt-Event-Types).
 - **eventID**, **actionID**: Identifiers you specified.
 - **deltaX**, **deltaY**: Analog input deltas from mouse or thumbstick movement (0 otherwise).
 - **progress**: Filled fraction of the progress circle, if you are using this feature.
@@ -140,7 +151,8 @@ Themes are implemented via JSON files. See [here](https://github.com/QTR-Modding
 
 ### Example
 
-Minimal quest script snippet that uses the JSON file **SkyPromptTestScriptTheme.json**.
+Minimal quest script snippet that uses the JSON file **SkyPromptTestScriptTheme.json**.<br>
+Make sure to give the name of the theme file **without** the extension `.json`.
 
 ```papyrus
 scriptName SkyPromptTestScript extends Quest
