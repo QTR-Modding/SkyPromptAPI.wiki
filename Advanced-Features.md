@@ -30,4 +30,4 @@ Once the progress circle reaches 0 or 1, you will get a `kDeclined` event in bot
 #### Examples
 1. A prompt that gives the user a 1-second window to perform a certain action: `10.99`
 2. A prompt that gives the user to execute an action earlier that will auto-perform itself in 5 seconds: `-2.01`
-3. `Tutorial4` (Quick-Time) and `Tutorial5` (Button-Mash) in [`Tutorial.h`](https://github.com/QTR-Modding/SkyPrompt/blob/main/include/Tutorial.h) and [`Tutorial.cpp`](https://github.com/QTR-Modding/SkyPrompt/blob/main/include/Tutorial.cpp).
+3. `Tutorial4` (Quick-Time) and `Tutorial5` (Button-Mash) in [`Tutorial.h`](https://github.com/QTR-Modding/SkyPrompt/blob/main/include/Tutorial.h) and [`Tutorial.cpp`](https://github.com/QTR-Modding/SkyPrompt/blob/main/src/Tutorial.cpp).
