@@ -46,7 +46,7 @@ This option is made available to mod authors who need to display more than 4 but
 
 | Field | What it does |
 |-------|--------------|
-| font_name | The font to use (must be installed by the mod). Including the extension is recommended (e.g. Jost-Regular.ttf). |
+| font_name | The font to use (must be installed by the mod). <br>Including the extension is recommended (e.g. Jost-Regular.ttf). |
 | font_shadow | Strength of a soft shadow behind text (0 = none, higher = stronger) |
 | prompt_alignment | How prompts are arranged: "vertical", "horizontal", or "radial" |
 | fadeSpeed | How quickly prompts fade in/out (smaller = slower) |
