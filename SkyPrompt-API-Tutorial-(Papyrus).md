@@ -37,6 +37,37 @@ bool success = SkyPrompt.UnregisterFromSkyPromptEvent(self as Form)
 
 ---
 
+## Compatibility Handshakes
+
+`RequestHandshake` allows two SkyPrompt clients to declare that their prompts are compatible and may be displayed together.
+Normally, prompts from different clients use separate pages, or the newer prompts replace the previous client's prompts when prompt cycling is disabled.
+
+Each mod author chooses a positive integer handshake key and exchanges it with the other author. After registering and receiving non-zero client IDs, both clients submit reciprocal requests:
+
+```papyrus
+; Example values only -- choose your own keys.
+Int modAKey = 1
+Int modBKey = 2
+
+; Mod A
+Bool modARequestAccepted = SkyPrompt.RequestHandshake(clientA, modAKey, modBKey)
+
+; Mod B
+Bool modBRequestAccepted = SkyPrompt.RequestHandshake(clientB, modBKey, modAKey)
+```
+
+The handshake is completed once both reciprocal requests have been received.
+
+Compatibility is pairwise and not transitive. If A is compatible with B and B is compatible with C, A is not automatically compatible with C. For all three clients to display together, every pair must handshake.
+
+Clients retain their own client IDs. Prompt events are still delivered with the originating client's original event and action IDs.
+
+Call `RequestHandshake` after obtaining a non-zero client ID and preferably before sending the first prompt.
+
+A return value of `true` means the request was accepted; it may still be waiting for the reciprocal request. `false` means the client ID was invalid.
+
+---
+
 ## Sending a Prompt
 
 Prompts can be displayed with:
