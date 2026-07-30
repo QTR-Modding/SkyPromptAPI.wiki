@@ -112,6 +112,35 @@ using ClientID = uint16_t;
 SkyPromptAPI::ClientID clientID = SkyPromptAPI::RequestClientID();
 ```
 
+## Compatibility Handshakes
+`RequestHandshake` allows two SkyPrompt clients to declare that their prompts are compatible and may be displayed together.
+
+Each mod author chooses a unique 64-bit handshake key and exchanges it with the other author. After requesting their client IDs, both clients submit reciprocal requests:
+
+```c++
+// Example values only — choose your own unique keys.
+constexpr SkyPromptAPI::HandshakeKey modAKey = 0x1111111111111111;
+constexpr SkyPromptAPI::HandshakeKey modBKey = 0x2222222222222222;
+
+// Mod A
+SkyPromptAPI::RequestHandshake(clientA, modAKey, modBKey);
+
+// Mod B
+SkyPromptAPI::RequestHandshake(clientB, modBKey, modAKey);
+```
+
+The handshake is completed once both reciprocal requests have been received.
+
+Compatibility is pairwise and not transitive. If A is compatible with B and B is compatible with C, A is not automatically compatible with C. For all three clients to display together, every pair must handshake.
+
+Clients retain their own client IDs. Prompt events are still delivered to the originating `PromptSink` with that client's original event and action IDs.
+
+Call `RequestHandshake` after obtaining a non-zero client ID and preferably before sending the first prompt.
+
+A return value of `true` means the request was accepted; it may still be waiting for the reciprocal request. `false` means the request was invalid or the installed SkyPrompt version does not support handshakes.
+
+`RequestHandshake` was added in SkyPromptAPI 2.0.3.
+
 ## Sending Prompts
 You can send prompts by using the following function.<br>
 It will take your prompt sink and your client ID.<br>
