@@ -49,6 +49,8 @@ This option is made available to mod authors who need to display more than 4 but
 | font_name | The font to use (must be installed by the mod). <br>Including the extension is recommended (e.g. Jost-Regular.ttf). |
 | font_shadow | Strength of a soft shadow behind text (0 = none, higher = stronger) |
 | prompt_alignment | How prompts are arranged: "vertical", "horizontal", or "radial" |
+| prompt_order | Whether the icon or text appears first: `"icon-first"` or `"text-first"` (default: `"icon-first"`) |
+| prompt_pivot | Which point of the prompt content is anchored to its screen position: `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`, or `"center"` (default: `"bottom-right"`). Applies to vertical and horizontal layouts. |
 | fadeSpeed | How quickly prompts fade in/out (smaller = slower) |
 | progress_speed | How fast a “hold” / progress circle fills |
 
